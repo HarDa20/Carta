@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #ffffff;
+  color: #444;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  padding: 30px;
+}
+
+/* TITULO */
+h1 {
+  font-size: 3em;
+  color: #ff4b7d;
+}
+
+/* HISTORIA */
+.story {
+  max-width: 600px;
+  margin: auto;
+  font-size: 1.2em;
+  line-height: 1.6;
+}
+
+/* BOTON */
+button {
+  margin-top: 20px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4b7d;
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff2e6a;
+}
+
+/* CORAZONES */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* SECCIONES */
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 60px auto;
+  padding: 25px;
+  max-width: 900px;
+  border-radius: 20px;
+  background: #ffe4ec;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.section:nth-child(even) {
+  flex-direction: row-reverse;
+  background: #fff0f5;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* IMAGENES */
+.images {
+  display: flex;
+  gap: 10px;
+}
+
+.images img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* MENSAJE */
+.message {
+  max-width: 350px;
+  font-size: 1.2em;
+  text-align: left;
+}
+
+/* MENSAJE FINAL */
+.final-message {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #fff0f5;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  font-size: 1.2em;
+  line-height: 1.7;
+}
+
+/* CORAZON GRANDE */
+.big-heart {
+  font-size: 80px;
+  margin-top: 20px;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* 🔥 POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 300px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.popup-content p {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+}
+
+.popup-content button {
+  background: #ff4b7d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .story {
+    font-size: 1em;
+    padding: 0 10px;
+  }
+
+  .section {
+    flex-direction: column !important;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .images {
+    justify-content: center;
+  }
+
+  .images img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .message {
+    max-width: 100%;
+    text-align: center;
+    font-size: 1em;
+  }
+
+  button {
+    width: 80%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <h1>🎉 Feliz Cumpleaños Mi Amor 🎉</h1>
+
+  <p class="story">
+    Hoy celebro el día en que llegaste a este mundo 💖  
+    pero aún más, el día en que llegaste a mi vida ✨  
+    <br><br>
+    Gracias por cada momento, cada sonrisa y cada recuerdo ❤️
+  </p>
+
+  
+</div>
+
+<!-- 💌 POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <p>🎁 Esto es una sorpresa de regalos… empieza por el número 17 💖</p>
+    <button onclick="cerrarPopup()">Cerrar</button>
+  </div>
+</div>
+
+<!-- GALERIA -->
+<div id="gallery"></div>
+
+<!-- MENSAJE FINAL -->
+<div class="final-message">
+  <p>
+    Hoy es un día demasiado especial, porque celebra la existencia de la persona que logró cambiar mi mundo sin darse cuenta 🎂💖  
+    <br><br>
+    No hay palabras suficientes para describir lo importante que eres para mí. Eres esa persona que llegó a darle sentido a muchas cosas, que con una sonrisa logra alegrar mis días y que con su forma de ser hace que todo se sienta más bonito ✨  
+    <br><br>
+    Me encanta compartir momentos contigo, reír contigo, hablar contigo… simplemente estar contigo 💕. Porque en cada instante a tu lado encuentro algo que me hace feliz y que quiero seguir viviendo una y otra vez.  
+    <br><br>
+    Hoy en tu cumpleaños solo deseo que la vida te regale miles de razones para sonreír, que todos tus sueños se cumplan y que nunca te falte amor, felicidad y tranquilidad 💫  
+    <br><br>
+    Y ojalá me permitas seguir siendo parte de tu vida, acompañarte en cada paso y seguir construyendo recuerdos contigo ❤️  
+    <br><br>
+    Feliz cumpleaños mi amor, eres y siempre serás alguien demasiado especial para mí 💖
+  </p>
+
+  <div class="big-heart">❤️</div>
+
+  <!-- 🔥 BOTON NUEVO -->
+  <button onclick="mostrarSorpresa()">Haz clic aquí 💌</button>
+
+</div>
+<script>
+// POPUP
+function mostrarSorpresa() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+function cerrarPopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// CORAZONES
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(crearCorazon, 300);
+
+// MOMENTOS
+const momentos = [
+  {
+    imgs: ["img/foto1.jpeg", "img/foto2.jpeg"],
+    texto: "Desde el momento en que llegaste a mi vida, todo cambió de una manera que jamás imaginé 💕. Cada día contigo se ha convertido en algo especial, en algo que vale la pena recordar. Gracias por aparecer en mi camino y llenarlo de amor, de risas y de momentos que guardo en mi corazón para siempre."
+  },
+  {
+    imgs: ["img/foto3.jpeg", "img/foto4.jpeg"],
+    texto: "A tu lado aprendí que los pequeños momentos son los más importantes ✨. Cada mirada, cada risa y cada instante juntos se ha convertido en un recuerdo que me hace feliz. No cambiaría nada de lo que hemos vivido, porque todo contigo ha sido simplemente perfecto."
+  },
+  {
+    imgs: ["img/foto5.jpeg", "img/foto6.jpeg"],
+    texto: "Tu sonrisa tiene el poder de alegrar mis días incluso en los momentos más difíciles ❤️. Eres esa persona que ilumina mi vida sin esfuerzo, que hace que todo tenga sentido y que convierte lo simple en algo extraordinario."
+  },
+  {
+    imgs: ["img/foto7.jpeg", "img/foto8.jpeg"],
+    texto: "Gracias por cada momento que hemos compartido 💫, por cada abrazo, cada palabra y cada instante que me has regalado. Estar contigo es una de las cosas más bonitas que me ha pasado, y cada día agradezco por tenerte a mi lado."
+  },
+  {
+    imgs: ["img/foto9.jpeg", "img/foto10.jpeg"],
+    texto: "Contigo entendí lo que significa amar de verdad 💖. No solo por los momentos felices, sino también por todo lo que hemos pasado juntos. Eres mi lugar seguro, mi tranquilidad y la razón de muchas de mis sonrisas."
+  }
+];
+
+const gallery = document.getElementById("gallery");
+
+momentos.forEach(m => {
+  const section = document.createElement("div");
+  section.classList.add("section");
+
+  section.innerHTML = `
+    <div class="images">
+      <img src="${m.imgs[0]}">
+      <img src="${m.imgs[1]}">
+    </div>
+    <div class="message">${m.texto}</div>
+  `;
+
+  gallery.appendChild(section);
+});
+
+// SCROLL
+window.addEventListener("scroll", () => {
+  const trigger = window.innerHeight * 0.85;
+
+  document.querySelectorAll(".section").forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      sec.classList.add("visible");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
